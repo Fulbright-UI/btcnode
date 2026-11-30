@@ -34,7 +34,7 @@ jobs:
           aquasec/trivy@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
           fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed
           --ignorefile .trivyignore.yaml --exit-code 1 --format sarif --output trivy-repo.sarif .
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           sarif_file: trivy-repo.sarif
@@ -63,7 +63,7 @@ jobs:
           --severity HIGH,CRITICAL --ignore-unfixed
           --exit-code 1 --format sarif --output trivy-${{ matrix.image }}.sarif
           ghcr.io/fulbright-ui/btcnode-${{ matrix.image }}:main
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           sarif_file: trivy-${{ matrix.image }}.sarif
@@ -85,7 +85,7 @@ jobs:
           hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
           /bin/hadolint --format sarif deploy/Dockerfile.api deploy/Dockerfile.web
           > hadolint.sarif
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           sarif_file: hadolint.sarif
@@ -115,7 +115,7 @@ jobs:
       - run: >-
           "$RUNNER_TEMP/gitleaks" git --redact --no-banner
           --report-format sarif --report-path gitleaks.sarif .
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           sarif_file: gitleaks.sarif
