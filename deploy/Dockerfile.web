@@ -29,9 +29,12 @@ FROM nginx:1.31-alpine@sha256:785835ea65db4bba6f021acc0f3be91b0fef76a53fe41f8588
 # Alpine fixes land before the next nginx image does. apk.log carries the
 # time of the upgrade and would make every build differ. The libxslt
 # and libxml2 floors (CVE-2026-87636, CVE-2026-9947, CVE-2026-86144,
-# CVE-2026-11979) also keep the build cache from reusing an older upgrade layer.
+# CVE-2026-11979), the openssl floor (CVE-2026-107494, CVE-2026-124709)
+# and the busybox floor (CVE-2026-140044) also keep the build cache from
+# reusing an older upgrade layer.
 RUN apk upgrade --no-cache \
     && apk add --no-cache --upgrade "libxslt>=1.1.43-r4" "libxml2>=2.13.9-r5" \
+       "libcrypto3>=3.5.10-r0" "libssl3>=3.5.10-r0" "busybox>=1.37.0-r32" \
     && rm -f /var/log/apk.log
 COPY deploy/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/nginx/default.conf.template deploy/nginx/redirect.conf.template /etc/nginx/templates/
