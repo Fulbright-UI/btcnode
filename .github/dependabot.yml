@@ -16,6 +16,12 @@ updates:
     groups:
       npm:
         patterns: ['*']
+    # TypeScript 7 is not supported by typescript-eslint and vue-tsc yet
+    # (their peer ranges stop at 6.x); the lint and typecheck jobs fail with it.
+    # Remove this once both accept 7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: deps
 
