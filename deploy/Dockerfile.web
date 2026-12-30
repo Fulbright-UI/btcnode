@@ -6,7 +6,7 @@
 # amd64 alike); the tag stays beside it so a human knows what it is.
 
 # node:26-bookworm-slim
-FROM node:26-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 # pnpm in the version package.json names, checked by its sha256. Node ships
 # without corepack from 25 on.
 ADD --checksum=sha256:7e8a946108e7baab119e51d27c24d6178b46545422643dbc91e34e2f1ee32e0f \
@@ -25,7 +25,7 @@ COPY frontend/ frontend/
 RUN pnpm --filter ./shared build && pnpm --filter ./frontend build
 
 # nginx:1.31-alpine
-FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 # Alpine fixes land before the next nginx image does. apk.log carries the
 # time of the upgrade and would make every build differ. The libxslt
 # and libxml2 floors (CVE-2026-87636, CVE-2026-9947, CVE-2026-86144,
