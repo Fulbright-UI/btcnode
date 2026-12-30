@@ -1,5 +1,5 @@
 import type { Chronicle } from '@btcnode/shared';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChronicleStore } from './chronicle';

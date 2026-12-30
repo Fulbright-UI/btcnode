@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { createI18n } from 'vue-i18n';
 import { defineComponent, h } from 'vue';
 import { mount } from '@vue/test-utils';

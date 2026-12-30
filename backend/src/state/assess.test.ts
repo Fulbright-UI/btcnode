@@ -1,6 +1,6 @@
 import { THRESHOLDS } from '@btcnode/shared';
 import type { StatusSnapshot } from '@btcnode/shared';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { collectWarnings } from './assess.js';
 

@@ -1,5 +1,5 @@
 import type { NetworkKind } from '@btcnode/shared';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { peer, snapshot } from '@/test/snapshot';
 import { peerSummary } from './peers';
